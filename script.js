@@ -3,9 +3,32 @@ const submitButton = document.getElementById("contact-submit");
 const mensaje = document.getElementById("mensaje");
 const faqButtons = document.querySelectorAll("[data-faq-toggle]");
 const yearNode = document.getElementById("year");
+const navToggle = document.getElementById("nav-toggle");
+const navMenu = document.getElementById("nav-menu");
 
 if (yearNode) {
   yearNode.textContent = new Date().getFullYear();
+}
+
+if (navToggle && navMenu) {
+  navToggle.addEventListener("click", function () {
+    const isOpen = navMenu.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  navMenu.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      navMenu.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 780) {
+      navMenu.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+    }
+  });
 }
 
 async function submitToFormspree(form) {
