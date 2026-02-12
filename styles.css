@@ -72,7 +72,6 @@ h4 {
 
 .hero-content {
   padding: 6rem 0 5rem;
-  max-width: 650px;
   animation: fade-up 0.8s ease;
 }
 
@@ -88,11 +87,56 @@ h2 {
   margin: 0.5rem 0;
 }
 
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1.2rem;
+  align-items: stretch;
+}
+
+.hero-main {
+  max-width: 670px;
+}
+
+.hero-description {
+  font-size: 1.06rem;
+  max-width: 56ch;
+}
+
 .hero-actions {
   margin-top: 1.5rem;
   display: flex;
   gap: 0.7rem;
   flex-wrap: wrap;
+}
+
+.hero-trust {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: #f3e4d5;
+}
+
+.hero-card {
+  background: rgba(16, 13, 11, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 16px;
+  padding: 1.2rem;
+  backdrop-filter: blur(3px);
+}
+
+.hero-card h3 {
+  margin-top: 0;
+  margin-bottom: 0.8rem;
+  font-size: 1.25rem;
+}
+
+.hero-card ul {
+  margin: 0 0 1rem;
+  padding-left: 1.1rem;
+}
+
+.hero-card li {
+  margin-bottom: 0.35rem;
 }
 
 .section {
@@ -222,6 +266,23 @@ h2 {
   color: #3a2f2a;
 }
 
+.testimonials-cta {
+  margin-top: 1.4rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #2f241e, #6e503d);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.testimonials-cta p {
+  margin: 0;
+  font-weight: 600;
+}
+
 .faq-list {
   margin-top: 1rem;
   display: grid;
@@ -330,6 +391,15 @@ textarea {
   background: rgba(255, 255, 255, 0.14);
 }
 
+.btn-contrast {
+  background: #f5e7d8;
+  color: #2d2119;
+}
+
+.btn-contrast:hover {
+  background: #edd7c2;
+}
+
 .btn-small {
   padding: 0.5rem 1rem;
   font-size: 0.9rem;
@@ -389,26 +459,165 @@ textarea {
 }
 
 @media (max-width: 780px) {
+  .section {
+    padding: 3.5rem 0;
+  }
+
   .nav {
     align-items: flex-start;
     gap: 0.7rem;
     flex-direction: column;
   }
 
+  .nav-links {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .nav-links a {
+    text-align: center;
+    padding: 0.45rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
   .hero-content {
-    padding-top: 4rem;
+    padding: 4rem 0 3.2rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .hero-main {
+    max-width: 100%;
+  }
+
+  .hero-description {
+    max-width: 100%;
+  }
+
+  .hero-card {
+    max-width: 100%;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards,
+  .gallery-grid,
+  .steps,
+  .testimonials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 640px) {
+  .container {
+    width: min(1040px, 94%);
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+  }
+
   .nav-links {
-    flex-wrap: wrap;
-    gap: 0.6rem;
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero-trust {
+    font-size: 0.93rem;
+  }
+
+  .metrics-grid,
+  .cards,
+  .gallery-grid,
+  .steps,
+  .testimonials {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonials-cta {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .testimonials-cta .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .gallery-item img {
+    height: 200px;
+  }
+
+  .faq-question {
+    font-size: 0.95rem;
+  }
+
+  .btn,
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .final-cta-box {
+    padding: 1.4rem 1.1rem;
   }
 
   .whatsapp-float {
     right: 12px;
     bottom: 12px;
+    padding: 0.7rem 0.95rem;
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: 3rem 0;
+  }
+
+  .logo {
+    font-size: 1.25rem;
+  }
+
+  .hero-content {
+    padding: 3.4rem 0 2.8rem;
+  }
+
+  .hero-card {
+    padding: 1rem;
+  }
+
+  .card,
+  .testimonial,
+  .step {
+    padding: 1rem;
   }
 }
 .hidden-field {
